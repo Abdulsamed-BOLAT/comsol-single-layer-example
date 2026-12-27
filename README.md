@@ -1,4 +1,4 @@
-# Ring layer: a small single-layer heating example for COMSOL
+# Ring layer: a small single-layer heating example for COMSOL and Python
 
 A round metal plate carries one thin, ring-shaped layer. A laser runs once around the ring.
 The model shows how the layer heats up, melts and cools down.
@@ -6,14 +6,29 @@ The model shows how the layer heats up, melts and cools down.
 Think of a hot pen tip drawing one circle on a cold coin: the spot under the tip is very hot,
 while the rest of the coin warms up slowly.
 
+![Result of the Python calculation](result.png)
+
+*Result of the Python calculation, not of COMSOL.*
+
 ## Files
 
 | File | What it is |
 |---|---|
 | `ringLayer.java` | COMSOL model method that builds, solves and plots the model |
+| `check_without_comsol.py` | The same problem solved in plain Python, no COMSOL license needed |
+| `result.png` | Picture made by the Python file |
 | `LICENSE` | MIT license |
 
-## How to run
+## Run it without COMSOL
+
+```
+pip install numpy matplotlib
+python check_without_comsol.py
+```
+
+It takes a few minutes, prints the main numbers and saves `result.png`.
+
+## Run it in COMSOL
 
 You need COMSOL Multiphysics with the Heat Transfer Module. The code targets version 6.1.
 
@@ -34,12 +49,20 @@ All inputs are at the top of the method, so they are easy to change.
 
 ## What to expect
 
-A separate, simple finite-volume calculation of the same problem gave a highest temperature of
-roughly 1600 to 1800 °C under the laser, and about 90 °C in the whole part after 8 s.
+The Python calculation (0.25 mm cubes) gives:
+
+| Quantity | Value |
+|---|---|
+| Highest temperature | about 1780 °C, near the end of the turn |
+| Highest temperature after 8 s | about 91 °C |
+| Energy balance error | below 0.01 % |
+
+With smaller cubes (0.17 mm) the temperature under the laser changed by up to about 3 % in the first 1.5 s.
+The small wobble in the curve comes from the cube size, not from the physics.
 
 ## Status and limits
 
-- **The method has not yet been run in COMSOL.** Please report any problem you find.
+- **The COMSOL method has not yet been run in COMSOL.** The Python file has been run. Please report any problem you find.
 - It is a teaching example and has not been compared with an experiment.
 - Material values are constant, round, aluminium-like numbers, not data for a real alloy.
 - The layer is in place and dense from the start. There is no powder.
